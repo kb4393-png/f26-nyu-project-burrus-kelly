@@ -56,6 +56,12 @@ const otherButton = document.getElementById("other");
 const dataFilter = document.getElementById("data-filter");
 const showing = document.getElementById("showing");
 const searchInput = document.getElementById("search");
+const menu = document.getElementById("menu");
+const navLinks = document.getElementById("nav-links");
+
+menu.addEventListener("click", () => {
+  navLinks.classList.toggle("is-hidden");
+});
 
 //selecting a given filter button changes the selected category to the button's corresponding category
 allButton.addEventListener("click", () => {

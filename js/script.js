@@ -11,14 +11,20 @@ const restartButton = document.getElementById("restart");
 const pageReport = document.getElementById("pagenumber");
 const songSelect = document.getElementById("song-selection");
 const selfStudy = document.getElementById("self-study");
-const audioAll = document.getElementById("audioAll");
-const audioSoprano = document.getElementById("audioSoprano");
-const audioAlto = document.getElementById("audioAlto");
-const audioTenor = document.getElementById("audioTenor");
-const audioBass = document.getElementById("audioBass");
+const playlistAll = document.getElementById("playlistAll");
+const playlistSoprano = document.getElementById("playlistSoprano");
+const playlistAlto = document.getElementById("playlistAlto");
+const playlistTenor = document.getElementById("playlistTenor");
+const playlistBass = document.getElementById("playlistBass");
 const timer = document.getElementById('timer');
 const menu = document.getElementById("menu");
 const navLinks = document.getElementById("nav-links");
+
+
+menu.addEventListener("click", () => {
+  navLinks.classList.toggle("is-hidden");
+});
+
 
 //Practice timer
 startTimer = () => {
@@ -120,35 +126,48 @@ const songs = [
   },
 ];
 //based on song selected in dropdown, render changes song and redraws so that page is at 1.
-songSelect.addEventListener("change", (event) => {
-  songId = event.target.value; //sets songId to value in dropdown when selected
-  pageCount = 1;
-  render();
-});
+if (songSelect) {
+  songSelect.addEventListener("change", (event) => {
+   songId = event.target.value; //sets songId to value in dropdown when selected
+   pageCount = 1;
+    render();
+  });
+};
 
 //fwdButton updates page count and calls render
-fwdButton.addEventListener("click", () => {
-  pageCount = pageCount + 1;
-  render();
-});
+if (fwdButton) {
+  fwdButton.addEventListener("click", () => {
+    pageCount = pageCount + 1;
+    render();
+  });
+};
 
 //backButton updates page count and calls render
-backButton.addEventListener("click", () => {
-  pageCount = pageCount - 1;
-  render();
-});
+if (backButton) {
+  backButton.addEventListener("click", () => {
+    pageCount = pageCount - 1;
+    render();
+  });
+};
 
 //restart updates page count to 1
-restartButton.addEventListener("click", () => {
-  pageCount = 1;
-  render();
-});
+if (restartButton) {
+  restartButton.addEventListener("click", () => {
+    pageCount = 1;
+    render();
+  });
+};
 
 function render() {
+  //if selfStudy does not exist, stop render code from running. This is for the "page not found" page which doesn't contain a selfStudy section.
+  if (!selfStudy) return;
   if (songId === "") {
     selfStudy.classList.add ("is-hidden");
     return //stops rest of render code immediately if this if statement is true
-  };
+  }
+;
+
+if (selfStudy) {
 songs.forEach(function(song) {
   if (song.title === songId) {
     selfStudy.classList.remove("is-hidden");
@@ -172,14 +191,11 @@ songs.forEach(function(song) {
       fwdButton.classList.add("is-hidden");
     } else {
       fwdButton.classList.remove("is-hidden");
-    };
+      }
+      }
+    });
   }
-});
-};
+}
 
 
 render ();
-
-menu.addEventListener("click", () => {
-  navLinks.classList.toggle("is-hidden");
-});

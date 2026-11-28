@@ -125,24 +125,6 @@ button {
   width: 24px;
 }
 
-/* Style work on navbar to get the text looking more normal.
-*/
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center; 
-  }
-
-.navbar ul{
-  display: flex;
-  flex-direction: row;
-  width: auto;
-  flex-wrap: wrap
-}
-
-.navbar ul li {
-  list-style-type: none;
-}
 /* LAYOUT PLAN
    Two-dimensional (gridding these):
    - header/nav  → logo left, links right
@@ -182,6 +164,34 @@ button {
 /*BREAKPOINT: grid layout changes to expand sheet music when in mobile.*/
 /*UPDATE 11/6: Updated this to 4 columns in desktop to have a fwd and back button on either side of sheet music display*/
 /* Mobile first — the default */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: right; 
+  }
+
+.navbar ul{
+  display: flex;
+  flex-direction: row;
+  width: auto;
+  flex-wrap: wrap
+}
+
+.navbar ul.is-hidden {
+  display: none;
+}
+
+.navbar ul li {
+  list-style-type: none;
+}
+
+#menu {
+  font-size: 24px;
+  cursor: pointer;
+}
+
+
 .self-study {
   display: grid;
   grid-template-columns: 1fr 14fr 1fr;
@@ -247,6 +257,17 @@ button {
     width: 48px;
     height: auto;
   }
+
+  #menu {
+    display: none;
+  }
+
+  .navbar ul,
+  .navbar ul.is-hidden {
+  display: flex;
+  flex-direction: row;
+  width: auto;
+}
 }
 
 .is-hidden {

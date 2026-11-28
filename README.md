@@ -21,9 +21,13 @@ Add a new entry at the top each week.
 - Items I cut, and why:
   - Pop-up notes on sheet music images, both educational notes and performance notes, along with their corresponding emoji buttons I had added prematurely to the page to categorize them. This process would have been a lot more complicated than I had time to complete in this semester.
   - Launch button to reveal the sheet music. The drop-down already did this upon selecting a song, so there was no need for an additional launch button.
+  - Both stretch goals under "nice to have" in page audit. Opted instead for just one "Page not found" site to link the rest of my dead navbar links to.
 
-**What my user test showed:** What did your tester struggle with, and what did you change because of it?  
-**What changed since my Week 4 mockup, and why (if anything):**  
+**What my user test showed:** What did your tester struggle with, and what did you change because of it?
+- My user pressed most buttons on my page, which I had been using as placeholders up until now. They were confused at what the buttons were meant to do, and since clicking them didn't answer any questions since they were all just placeholders, it let to a lot of misdirection on what the purpose of the site was meant to be. I removed my placeholder buttons and either replaced them with real functional versions of what they were supposed to be, or simply removed them from the scope of my project overall. The user also mentioned that they wish the page turning buttons were on the sides of the page instead of on top, so I changed that as well, which had already been something on my future goals list for weeks.
+- The educational resources page seemed to be pretty clear to the user, so I left it as it was.
+**What changed since my Week 4 mockup, and why (if anything):**
+- I removed a lot of features that were no longer possible due to the scope of this class, mostly surrounding the educational and performance notes popups. 
 **The hardest problem this semester, and how I solved it:**  
 **What I'd build next if I had more time:**  
 **AI use:**

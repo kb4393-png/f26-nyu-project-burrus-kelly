@@ -95,7 +95,7 @@ button {
   cursor: pointer;
 }
 
-#playlistAll{
+#playlistAll, #playlistSoprano, #playlistAlto, #playlistTenor, #playlistBass {
   background: #6240b2;
 }
 

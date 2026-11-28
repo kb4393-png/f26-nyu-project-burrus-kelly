@@ -17,7 +17,7 @@ const audioAlto = document.getElementById("audioAlto");
 const audioTenor = document.getElementById("audioTenor");
 const audioBass = document.getElementById("audioBass");
 const timer = document.getElementById('timer');
-const menuToggle = document.getElementById("menu-toggle");
+const menu = document.getElementById("menu");
 const navLinks = document.getElementById("nav-links");
 
 //Practice timer
@@ -180,6 +180,6 @@ songs.forEach(function(song) {
 
 render ();
 
-menuToggle.addEventListener("click", () => {
+menu.addEventListener("click", () => {
   navLinks.classList.toggle("is-hidden");
 });

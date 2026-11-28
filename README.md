@@ -12,6 +12,21 @@ Add a new entry at the top each week.
 **Main user story:** As a singer in my local choir, I want to study my parts using a method that works for me, so that I can keep up with our more advanced singers.
 **Live page:** https://kb4393-png.github.io/f26-nyu-project-burrus-kelly/ 
 
+**UPDATED CRITERIA AUDIT 11/28**  
+MAIN STORY: "As a singer in my local choir, I want to study my parts using a method that works for me, so that I can keep up with our more advanced singers."
+
+Criterion 1: The recordings and sheet music must be able to be viewed side-by-side.
+  Status: ✅
+  Notes: Functional music player now visible next to (or underneath) sheet music display. Able to play and scroll music while looking at sheet music.
+
+Criterion 2: A 30-minute practice timer must be incorporated into the interface to help with self-study time management.
+  Status: 🟡
+  Notes: Added timer, but ended up leaving it as more of a stopwatch feature than a timer that goes off at 30 minutes due to technical constraints and size available on page. User can still manage time because it's visible whenever you're using the sheet music display.
+
+Criterion 3: All repertoire is listed visibly on the page, and can be selected at any time to switch between songs.
+  Status: ✅
+  Notes: All repertoire is visible and can be selected upon the dropdown, which should change the songs in the music players as well as the actual visible sheet music.
+
 **Punch list results**
 - Must-ship items finished:  
   - Change placement and style of forward and back buttons. This is from the tester's one-line takeaway.

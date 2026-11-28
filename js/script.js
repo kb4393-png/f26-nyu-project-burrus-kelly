@@ -2,6 +2,7 @@
 // pageCount: users need to see which page they're currently on, and it needs to start at 1
 let pageCount = 1;
 let songId = "";
+let timerInterval;
 
 const currentPage = document.getElementById("currentpage");
 const fwdButton = document.getElementById("fwd-btn");
@@ -15,6 +16,26 @@ const audioSoprano = document.getElementById("audioSoprano");
 const audioAlto = document.getElementById("audioAlto");
 const audioTenor = document.getElementById("audioTenor");
 const audioBass = document.getElementById("audioBass");
+const timer = document.getElementById('timer');
+
+//Practice timer
+startTimer = () => {
+  clearInterval(timerInterval);
+  let second = 0,minute = 0, hour = 0;
+  timerInterval = setInterval(function () {
+  timer.innerHTML =
+    (hour ? hour + ':' : '') + (minute < 10 ? '0' + minute : minute) + ':' + (second < 10 ? '0' + second : second);
+    second++;
+  if (second == 60) {
+    minute++;
+    second = 0;
+    };
+  if (minute == 60) {
+      hour++;
+      minute = 0;
+    }
+  }, 1000);
+};
 
 /* HIDDEN CODE FOR REFERENCE BEFORE ADDING IT TO RENDER FUNCTION.
 //fwdButton functionality

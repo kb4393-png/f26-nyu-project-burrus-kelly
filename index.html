@@ -17,10 +17,10 @@
         <!--to be placed into a hamburger menu in mobile, but expanded in desktop.-->
        <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="#">Choir Website</a></li>
-       <li><a href="#">Rehearsal Calendar</a></li>
+        <li><a href="comingsoon.html">Choir Website</a></li>
+       <li><a href="comingsoon.html">Rehearsal Calendar</a></li>
         <li><a href="education.html">Music Education Resources</a></li>
-        <li><a href="#">Sheet Music Hub</a></li>
+        <li><a href="comingsoon.html">Sheet Music Hub</a></li>
        </ul>
       </nav>
      </header>
@@ -81,8 +81,12 @@
           <!--column 3: display-->
           <div class="sheet-music">
             <h2> Interactive Sheet Music</h2>
+            <div class="container">
+              <div id="timer">00:00</div>
+              <button onclick="startTimer()">Start</button>
+            </div>
             <p id="pagenumber"></p>
-            <img id="currentpage" src="images/Free1-1.png" alt="Displays the current sheet music page." style="max-width: 100%; height: auto">
+            <img id="currentpage" src="images/Free1-1.png" alt="Displays the current sheet music page." style="width: 100%; height: auto">
             <button id="restart">Restart</button>
           </div>
           <!--column 4: fwd button-->
@@ -96,7 +100,7 @@
         <!--CTA: Sign up for Rehearsal-->
         <section class="cta">
           <h2>Sign up for your next rehearsal below:</h2>
-          <button><p>Rehearsal Calendar</p></button>
+          <button onclick="window.location.href='comingsoon.html'">Rehearsal Calendar</button>
         </section>
       </main>
   </body>

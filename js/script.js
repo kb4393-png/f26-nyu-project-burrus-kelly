@@ -1,7 +1,9 @@
 
 // pageCount: users need to see which page they're currently on, and it needs to start at 1
 let pageCount = 1;
+//songId starts at "".
 let songId = "";
+//timerInterval is simply declared here.
 let timerInterval;
 
 const currentPage = document.getElementById("currentpage");
@@ -20,7 +22,7 @@ const timer = document.getElementById('timer');
 const menu = document.getElementById("menu");
 const navLinks = document.getElementById("nav-links");
 
-
+//eventListener to toggle nav menu on or off.
 menu.addEventListener("click", () => {
   navLinks.classList.toggle("is-hidden");
 });
@@ -28,20 +30,26 @@ menu.addEventListener("click", () => {
 
 //Practice timer
 startTimer = () => {
+  //resets timer to 0 upon start
   clearInterval(timerInterval);
   let second = 0,minute = 0, hour = 0;
   timerInterval = setInterval(function () {
+  //formats timer to 00:00:00
+  //? : is shorthand for if else statement. Based on whether hour returns 0 or a higher number, it will either show or hide the hour.
   timer.innerHTML =
     (hour ? hour + ':' : '') + (minute < 10 ? '0' + minute : minute) + ':' + (second < 10 ? '0' + second : second);
     second++;
+    //if seconds reaches 60, raise minute count and reset seconds count to 0.
   if (second == 60) {
     minute++;
     second = 0;
     };
+    //if minutes reaches 60, raise hour hount and reset minutes count to 0.
   if (minute == 60) {
       hour++;
       minute = 0;
     }
+  //conclusion of setInterval function, 1000 is in ms which equates to 1 second. Timer will update every 1000ms (1s).
   }, 1000);
 };
 
@@ -161,6 +169,7 @@ if (restartButton) {
 function render() {
   //if selfStudy does not exist, stop render code from running. This is for the "page not found" page which doesn't contain a selfStudy section.
   if (!selfStudy) return;
+  //songId starts at "" which hides the selfStudy section.
   if (songId === "") {
     selfStudy.classList.add ("is-hidden");
     return //stops rest of render code immediately if this if statement is true
@@ -169,10 +178,13 @@ function render() {
 
 if (selfStudy) {
 songs.forEach(function(song) {
+  //if the song title matches the songId selected from dropdown, show selfStudy section.
   if (song.title === songId) {
     selfStudy.classList.remove("is-hidden");
+    //set pageTotal to the length of the pages array for the selected song
     const pageTotal = song.pages.length;
-    currentPage.src = song.pages[pageCount - 1]; //js arrays start at zero
+    //Javascrips arrays start at zero, so pages is pageCount-1.
+    currentPage.src = song.pages[pageCount - 1];
     playlistAll.src = song.songUrlAll;
     playlistSoprano.src = song.songUrlSoprano;
     playlistAlto.src = song.songUrlAlto;
@@ -180,13 +192,13 @@ songs.forEach(function(song) {
     playlistBass.src = song.songUrlBass;
     
     pageReport.textContent = `Page ${pageCount} of ${pageTotal}`;
-
+//if current page is 1, hide back button. Else show back button.
     if (pageCount === 1) {
       backButton.classList.add("is-hidden");
     } else {
       backButton.classList.remove("is-hidden");
     };
-
+//if current page matches total number of pages, hide forward button, else show it.
     if (pageCount === pageTotal) {
       fwdButton.classList.add("is-hidden");
     } else {
